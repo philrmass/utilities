@@ -12,10 +12,13 @@ export function getTouches(e) {
 }
 
 export function getPositions(touches) {
-  const sums = touches.reduce(({ sumX, sumY }, { x, y }) => ({
-    sumX: sumX + x,
-    sumY: sumY + y,
-  }), { sumX: 0, sumY: 0 });
+  const sums = touches.reduce(
+    ({ sumX, sumY }, { x, y }) => ({
+      sumX: sumX + x,
+      sumY: sumY + y,
+    }),
+    { sumX: 0, sumY: 0 },
+  );
 
   const divisor = touches.length || 1;
 
@@ -42,10 +45,13 @@ function getAverages(diffs) {
   const init = { x: 0, y: 0 };
 
   if (diffs.length > 0) {
-    return diffs.reduce((sum, { x, y }) => ({
-      x: sum.x + x,
-      y: sum.y + y,
-    }), init);
+    return diffs.reduce(
+      (sum, { x, y }) => ({
+        x: sum.x + x,
+        y: sum.y + y,
+      }),
+      init,
+    );
   }
   return init;
 }
@@ -66,8 +72,14 @@ export function getMoveRatios(lastTouches, touches) {
 
 function getScaleAndCenter(lastTouches, matched, axis, range) {
   if (matched.length >= 2) {
-    const min = matched.reduce((min, item) => item[axis] < min[axis] ? item : min, matched[0]);
-    const max = matched.reduce((max, item) => item[axis] > max[axis] ? item : max, matched[0]);
+    const min = matched.reduce(
+      (min, item) => (item[axis] < min[axis] ? item : min),
+      matched[0],
+    );
+    const max = matched.reduce(
+      (max, item) => (item[axis] > max[axis] ? item : max),
+      matched[0],
+    );
     const dist = max[axis] - min[axis];
 
     const lastMax = lastTouches.find((last) => last.id === max.id);

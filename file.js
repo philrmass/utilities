@@ -17,7 +17,7 @@ export function saveTextFile(filePath, text) {
   link.download = filePath;
   link.click();
 
-  setTimeout(function() {
+  setTimeout(function () {
     URL.revokeObjectURL(url);
   }, 0);
 }

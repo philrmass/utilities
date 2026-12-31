@@ -40,7 +40,9 @@ export function useLocalStorage(key, initialValue) {
 }
 
 export function useVisibility() {
-  const [isVisible, setIsVisible] = useState(document.visibilityState === 'visible');
+  const [isVisible, setIsVisible] = useState(
+    document.visibilityState === 'visible',
+  );
 
   const handleChange = useCallback(() => {
     setIsVisible(document.visibilityState === 'visible');
