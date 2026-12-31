@@ -1,11 +1,26 @@
 {
   "name": "utilities",
-  "version": "0.12.6",
+  "version": "0.24",
   "description": "Javascript utilities",
   "type": "module",
   "main": "index.js",
   "repository": "https://github.com/philrmass/utilities.git",
   "author": "Phil Mass",
   "license": "MIT",
-  "private": false
+  "private": false,
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "test": "node --test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "check": "prettier --check . && eslint . && npm test --if-present"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "3.10.3"
+  }
 }

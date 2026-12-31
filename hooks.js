@@ -25,7 +25,7 @@ export function useLocalStorage(key, initialValue) {
       try {
         return JSON.parse(stored);
       } catch (err) {
-        console.error('localStorage error:', key, stored, err); //eslint-disable-line no-console
+        console.error('localStorage error:', key, stored, err);
       }
     }
     window.localStorage.setItem(key, JSON.stringify(initialValue));
