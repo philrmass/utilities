@@ -44,11 +44,18 @@ test('getMoveRatios gives the move of one finger as a share of the size', () => 
   assert.deepEqual(getMoveRatios(last, now), { x: 0.1, y: 0.1 });
 });
 
-test('getMoveRatios adds up the moves of two fingers', () => {
+test('getMoveRatios of two fingers moving together is their move', () => {
   const last = [touch(1, 50, 50), touch(2, 100, 50)];
   const now = [touch(1, 70, 50), touch(2, 120, 50)];
 
-  assert.deepEqual(getMoveRatios(last, now), { x: 0.2, y: 0 });
+  assert.deepEqual(getMoveRatios(last, now), { x: 0.1, y: 0 });
+});
+
+test('getMoveRatios averages the moves of two fingers', () => {
+  const last = [touch(1, 50, 50), touch(2, 100, 50)];
+  const now = [touch(1, 70, 50), touch(2, 140, 50)];
+
+  assert.deepEqual(getMoveRatios(last, now), { x: 0.15, y: 0 });
 });
 
 test('getMoveRatios ignores touches that are new', () => {

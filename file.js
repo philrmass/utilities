@@ -2,10 +2,8 @@ export function saveJsonFile(filePath, data) {
   saveTextFile(filePath, JSON.stringify(data));
 }
 
-export function loadJsonFile() {
-  return new Promise((resolve) => {
-    loadTextFile().then((text) => resolve(JSON.parse(text)));
-  });
+export async function loadJsonFile() {
+  return JSON.parse(await loadTextFile());
 }
 
 export function saveTextFile(filePath, text) {

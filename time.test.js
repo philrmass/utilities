@@ -20,6 +20,9 @@ test('inSameMonth is false for days in different months', () => {
   );
 });
 
-test('inSameMonth ignores the year', () => {
-  assert.equal(inSameMonth(at(2025, JANUARY, 15), at(2026, JANUARY, 15)), true);
+test('inSameMonth is false for the same month in different years', () => {
+  assert.equal(
+    inSameMonth(at(2025, JANUARY, 15), at(2026, JANUARY, 15)),
+    false,
+  );
 });

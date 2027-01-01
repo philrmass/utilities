@@ -2,7 +2,7 @@ import { promises as fs } from 'fs';
 
 export async function saveJsonFile(filePath, data) {
   try {
-    saveTextFile(filePath, JSON.stringify(data));
+    await saveTextFile(filePath, JSON.stringify(data));
   } catch (err) {
     console.error(`Error stringifying [${err}]`);
   }
@@ -31,7 +31,7 @@ export async function saveTextFile(filePath, text) {
 
 export async function loadTextFile(filePath) {
   try {
-    return await fs.readFile(filePath);
+    return await fs.readFile(filePath, 'utf8');
   } catch (err) {
     console.error(`Error reading file [${err}]`);
   }

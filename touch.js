@@ -45,13 +45,18 @@ function getAverages(diffs) {
   const init = { x: 0, y: 0 };
 
   if (diffs.length > 0) {
-    return diffs.reduce(
+    const sums = diffs.reduce(
       (sum, { x, y }) => ({
         x: sum.x + x,
         y: sum.y + y,
       }),
       init,
     );
+
+    return {
+      x: sums.x / diffs.length,
+      y: sums.y / diffs.length,
+    };
   }
   return init;
 }
